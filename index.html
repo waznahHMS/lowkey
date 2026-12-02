@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Lowkey is a prototype for finding an affordable one-on-one listening session.">
+<title>Lowkey — Find someone to talk to</title>
+<link rel="stylesheet" href="./style.css">
+<script src="data.js" defer></script>
+<script src="./app.js" defer></script>
+</head>
+<body>
+<header class="top shell">
+  <a class="logo" href="index.html" aria-label="Lowkey home"><span class="mark" aria-hidden="true">◒</span> lowkey<span>.</span></a>
+  <nav aria-label="Your activity">
+    <button class="plain" id="theme" aria-label="Dark mode" aria-pressed="false">☾ Dark</button>
+    <button id="saved" class="plain" type="button">Saved <span id="count">0</span></button>
+    <a class="pill" href="dashboard.html">My sessions</a>
+  </nav>
+</header>
+<aside class="shell banner"><strong>Lowkey MVP</strong> Find a listening style you like at BND 10–50/hour. Try a booking with fictional profiles.</aside>
+<main class="shell">
+  <section class="intro">
+    <div class="kicker">ONE-ON-ONE LISTENING</div>
+    <h1>Someone to<br><em>talk to.</em></h1>
+    <p>Find a listening style that feels right. Browse by topic and budget. Swipe left to pass or right to save, then pick a time.</p>
+    <div class="filters">
+      <label for="topic">What’s on your mind?</label>
+      <select id="topic"><option value="">Any topic</option><option>Study stress</option><option>Work stress</option><option>Relationships</option><option>Life changes</option></select>
+      <label for="budget">Hourly budget <output id="budget-label" for="budget">BND 50</output></label>
+      <input id="budget" type="range" min="10" max="50" step="5" value="50">
+      <div class="range"><span>BND 10</span><span>BND 50</span></div>
+    </div>
+  </section>
+  <section class="discover" aria-labelledby="discover-title">
+    <div class="section-head"><h2 id="discover-title">Discover listeners</h2><span id="position"></span></div>
+    <article id="card"></article>
+    <div id="actions" class="actions">
+      <button id="pass" class="pill" type="button">Pass</button>
+      <button id="save" class="pill" type="button">♡ Save</button>
+      <button id="book" class="primary" type="button">Pick a time</button>
+    </div>
+    <small class="note">Keyboard shortcuts · ← Pass &nbsp; → Save</small>
+    <p id="status" class="status" role="status"></p>
+  </section>
+</main>
+<section class="shell guide"><h2>What would feel helpful today?</h2>
+<div class="guide-grid"><article><h3>Room to vent</h3><p>Look for a warm, easygoing listener if you want time to talk through a rough day.</p></article>
+<article><h3>A little structure</h3><p>Prefer questions? Read each listener’s introduction to see how they guide a conversation.</p></article>
+<article><h3>A clear budget</h3><p>Each card lists the total for every available session length. Saving someone is free.</p></article></div>
+<details><summary>What happens when I match?</summary><p>A match means you saved a profile. Choose a demo time on the next page or return to browsing. My sessions holds your reservations.</p></details></section>
+<section class="shell comparison"><h2>How the services compare</h2>
+<table><thead><tr><th scope="col">Service</th><th scope="col">What you can explore</th></tr></thead><tbody>
+<tr><th scope="row"><a href="https://www.betterhelp.com/">BetterHelp</a></th><td>Therapist matching and live online therapy sessions.</td></tr>
+<tr><th scope="row"><a href="https://www.7cups.com/">7 Cups</a></th><td>Free listener chats and a separate paid online therapy option.</td></tr>
+<tr><th scope="row"><a href="https://www.talkspace.com/">Talkspace</a></th><td>Online therapy and psychiatry with an insurance coverage check.</td></tr>
+<tr><th scope="row">Lowkey MVP</th><td>Swipe by topic and hourly budget, then try a priced demo booking.</td></tr>
+</tbody></table></section>
+<footer class="shell"><strong>lowkey.</strong><span>Hackathon prototype · Fictional profiles and simulated sessions</span></footer>
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <div class="dialog-head"><h2 id="dialog-title"></h2><button id="close" class="plain" type="button" aria-label="Close">✕</button></div>
+  <div id="dialog-body"></div>
+</dialog>
+</body>
+</html>
