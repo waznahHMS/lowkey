@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,400..900;1,400..900&display=swap');
+:root{color-scheme:light;--ink:#391e32;--muted:#69445b;--paper:#fedde8;--line:#dcb4c8;--green:#974472;--lime:#974472}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 'Nunito Sans',system-ui,sans-serif}
+button,select,input{font:inherit}
+button,select{cursor:pointer}
+button{color:inherit}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #974472;outline-offset:3px}
+.shell{width:min(1120px,calc(100% - 64px));margin-inline:auto}
+.top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:22px 0}
+.logo{text-decoration:none;color:var(--ink);font-size:1.7rem;font-weight:700;letter-spacing:-.08em;display:flex;align-items:center;gap:4px}
+.logo span:last-child{margin-left:-4px;color:#974472}
+.mark{margin-right:6px;font-size:1.4rem}
+nav,.actions{display:flex;gap:10px;align-items:center}
+.plain,.pill,.primary{border-radius:99px;padding:9px 16px;font-weight:700}
+.plain{border:0;background:transparent}
+.pill{border:1px solid var(--line);background:transparent}
+.primary{background:var(--lime);border:1px solid var(--lime);color:#fff9fc}
+.pill:hover,.plain:hover{background:#f6c8da}
+.primary:hover{background:#80365f}
+#count{display:inline-block;background:#f5c7db;border-radius:99px;padding:0 6px;margin-left:3px;font-size:.875rem}
+main{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,8vw,118px);padding-block:64px 42px}
+.kicker{font-size:.875rem;font-weight:700;letter-spacing:.14em;color:#79365d;margin:10px 0 22px}
+h1,h2,h3,p{margin:0}
+h1,h3{font-family:Mediate,'Nunito Sans',sans-serif;font-weight:850}
+h1{font-size:clamp(4.1rem,8vw,7.7rem);line-height:.83;letter-spacing:-.065em}
+h1 em{color:#974472}
+.intro p{color:var(--muted);max-width:34ch;margin:24px 0 30px}
+.filters{border-top:1px solid var(--line);padding-top:19px;max-width:365px}
+label{display:block;font-weight:700;font-size:.925rem}
+select{width:100%;padding:9px 12px;background:#fff7fa;border-radius:9px;border:1px solid var(--line);color:var(--ink);margin:7px 0 17px}
+output{float:right;color:#79365d}
+input[type=range]{width:100%;accent-color:#974472;margin:10px 0 0}
+.range,.section-head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.875rem}
+.section-head{margin-bottom:13px}
+h2{font-size:1.05rem;color:var(--ink)}
+#card{overflow:hidden;border:1px solid var(--line);border-radius:21px;background:#fff7fa;min-height:360px}
+.art{position:relative;display:grid;place-items:center;height:188px;overflow:hidden;background:var(--art);isolation:isolate}
+.orb{width:150px;aspect-ratio:1;border-radius:50%;background:var(--orb);display:grid;place-items:center;color:var(--fore);font:italic 3.75rem Mediate,'Nunito Sans',sans-serif;transform:rotate(-9deg)}
+.art::before,.art::after{content:'';position:absolute;z-index:-1;width:85%;height:175%;border:1px solid var(--fore);opacity:.25;border-radius:50%;transform:rotate(-27deg);left:-17%;top:-30%}
+.art::after{left:42%;top:8%;transform:rotate(-35deg)}
+.art span:last-child{position:absolute;left:16px;top:15px;padding:3px 9px;border-radius:99px;background:#fff0f6;color:#61304e;font-size:.8rem}
+.profile{padding:20px 23px}
+.profile-head{display:flex;justify-content:space-between;gap:12px;align-items:start}
+h3{font-size:2.2rem;line-height:1}
+.role,.note{color:var(--muted);font-size:.875rem}
+.price{white-space:nowrap;font-weight:700;font-size:.95rem}
+.profile p{margin:12px 0}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{background:#f7dce9;border-radius:99px;padding:3px 9px;font-size:.85rem}
+.actions{margin-top:12px}
+.actions .primary{margin-left:auto}
+.actions[hidden]{display:none}
+.status{min-height:26px;margin-top:6px;font-size:.9rem;color:var(--muted)}
+.empty{padding:37px 23px}
+footer{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:17px 0;color:var(--muted);font-size:.875rem}
+dialog{width:min(490px,calc(100% - 32px));max-height:85vh;padding:23px;border:1px solid var(--line);border-radius:20px;background:#fff7fa;color:var(--ink)}
+dialog::backdrop{background:#391e32a6}
+.dialog-head,.item{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dialog-head{margin-bottom:12px}
+.item{border-top:1px solid var(--line);padding:12px 0;flex-wrap:wrap}
+.item-buttons{display:flex;gap:5px}
+form .primary{margin-top:12px}
+@media(max-width:720px){.shell{width:calc(100% - 32px)}main{grid-template-columns:1fr;padding-top:34px;gap:34px}.intro p{margin-block:18px 22px}.top{padding:13px 0}.pill,.plain,.primary{padding:8px 12px}.filters{max-width:100%}.art{height:155px}.orb{width:120px}.profile{padding:17px}.actions{gap:6px}footer{flex-direction:column}}
+
+#card{touch-action:pan-y}
+
+.logo { font-family: Mediate, 'Nunito Sans', sans-serif }
+h1 { line-height: .94; letter-spacing: -.075em }
+#card {
+  position: relative;
+  transform: translateX(var(--swipe-x, 0px)) rotate(var(--swipe-angle, 0deg));
+  transition: transform 220ms cubic-bezier(.2,.75,.28,1);
+  cursor: grab;
+  user-select: none;
+  box-shadow: 0 14px 32px #9744721a;
+}
+#card.dragging { cursor: grabbing; transition: none }
+#card[data-swipe]::after {
+  content: attr(data-swipe);
+  position: absolute;
+  top: 52px;
+  right: 18px;
+  padding: 5px 12px;
+  background: #fff0f6;
+  border: 2px solid #974472;
+  color: #79365d;
+  border-radius: 8px;
+  font-weight: 900;
+  transform: rotate(-9deg);
+  pointer-events: none;
+}
+.pill,.plain,.primary { transition: transform 150ms ease, background-color 150ms ease }
+.pill:active,.plain:active,.primary:active { transform: scale(.95) }
+#save[aria-pressed="true"] { background: #f6c8da; color: #79365d }
+.actions { position: relative }
+.heart {
+  position: absolute;
+  bottom: 50%;
+  color: #974472;
+  font-size: 1.25rem;
+  pointer-events: none;
+  animation: heart-float 560ms ease-out both;
+}
+@keyframes heart-float {
+  from { opacity: 0; transform: translate(-50%, 0) scale(.5) }
+  30% { opacity: 1 }
+  to { opacity: 0; transform: translate(calc(-50% + var(--drift)), -46px) scale(1.25) }
+}
+dialog[open] { animation: dialog-in 200ms ease-out }
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(8px) scale(.98) }
+}
+@media (prefers-reduced-motion: reduce) {
+  #card,.pill,.plain,.primary { transition: none }
+  #card { transform: none }
+  .heart { display: none }
+  dialog[open] { animation: none }
+}
